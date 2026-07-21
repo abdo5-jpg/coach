@@ -1,0 +1,440 @@
+<!-- Loading Screen -->
+<div class="loader" [class.hidden]="!loading">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <span class="loader-logo">FIT<span>PRO</span></span>
+    <p>جاري التحميل...</p>
+  </div>
+</div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" [style.width.%]="scrollProgress"></div>
+
+<!-- Navbar -->
+<nav class="navbar" [class.scrolled]="navScrolled">
+  <div class="container nav-container">
+    <a href="#" class="logo" (click)="scrollTo('hero'); $event.preventDefault()">
+      FIT<span>PRO</span>
+    </a>
+    <button class="hamburger" [class.active]="mobileMenuOpen" (click)="toggleMobileMenu()" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" [class.open]="mobileMenuOpen">
+      <li><a (click)="scrollTo('about'); $event.preventDefault()">نبذة</a></li>
+      <li><a (click)="scrollTo('pricing'); $event.preventDefault()">الأسعار</a></li>
+      <li><a (click)="scrollTo('results'); $event.preventDefault()">النتائج</a></li>
+      <li><a (click)="scrollTo('services'); $event.preventDefault()">الخدمات</a></li>
+      <li><a (click)="scrollTo('booking'); $event.preventDefault()">احجز</a></li>
+      <li><a (click)="scrollTo('faq'); $event.preventDefault()">أسئلة</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" (click)="toggleDarkMode()" [attr.aria-label]="darkMode ? 'وضع فاتح' : 'وضع داكن'">
+        <i class="fa-solid" [class.fa-moon]="darkMode" [class.fa-sun]="!darkMode"></i>
+      </button>
+      <button class="btn btn-gold btn-sm" (click)="scrollTo('booking')">احجز الآن</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="hero">
+  <video #heroVideo class="hero-video" autoplay muted loop playsinline [poster]="heroPoster">
+    <source [src]="heroVideoSrc" type="video/mp4" />
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-parallax hero-content container">
+    <span class="hero-badge glass">مدرب معتمد دولياً</span>
+    <h1 class="hero-title">
+      حوّل جسمك وابدأ
+      <span class="gold-text">نسختك الأفضل</span>
+    </h1>
+    <p class="hero-typing">
+      <span class="typing-cursor">{{ typingText }}</span><span class="blink">|</span>
+    </p>
+    <div class="hero-buttons">
+      <button class="btn btn-gold btn-lg" (click)="scrollTo('booking')">
+        <i class="fa-solid fa-calendar-check"></i> احجز الآن
+      </button>
+      <button class="btn btn-outline btn-lg" (click)="openWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> تواصل واتساب
+      </button>
+    </div>
+    <div id="hero-counters" class="hero-counters">
+      <div class="counter-card glass">
+        <span class="counter-num">+{{ counterClients }}</span>
+        <span class="counter-label">عميل</span>
+      </div>
+      <div class="counter-card glass">
+        <span class="counter-num">+{{ counterYears }}</span>
+        <span class="counter-label">سنوات خبرة</span>
+      </div>
+      <div class="counter-card glass">
+        <span class="counter-num">+{{ counterResults }}</span>
+        <span class="counter-label">نتيجة</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <a (click)="scrollTo('about'); $event.preventDefault()"><i class="fa-solid fa-chevron-down"></i></a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="section about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">نبذة عن المدرب</span>
+      <h2>كابتن <span class="gold-text">محمد</span></h2>
+      <p>مدرب لياقة بدنية محترف بخبرة تزيد عن 5 سنوات في تحويل الأجسام</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <div class="image-frame glass">
+          <img [src]="coachImage" alt="كابتن محمد - مدرب لياقة بدنية محترف" loading="lazy" width="600" height="750" />
+          <div class="experience-badge">
+            <span class="exp-num">+5</span>
+            <span>سنوات خبرة</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <p class="about-lead">
+          أساعدك في الوصول لأهدافك سواء زيادة عضلات، تنشيف، أو خسارة وزن — بتدريب حضوري أو أونلاين مع متابعة يومية حقيقية.
+        </p>
+        <div class="about-cards">
+          <div class="about-card glass">
+            <i class="fa-solid fa-certificate"></i>
+            <h4>شهادات معتمدة</h4>
+            <p>NASM · ACE · تغذية رياضية</p>
+          </div>
+          <div class="about-card glass">
+            <i class="fa-solid fa-bullseye"></i>
+            <h4>تخصصات</h4>
+            <p>بناء عضلات · تنشيف · إعادة تأهيل</p>
+          </div>
+          <div class="about-card glass">
+            <i class="fa-solid fa-laptop"></i>
+            <h4>تدريب أونلاين</h4>
+            <p>متابعة يومية من أي مكان</p>
+          </div>
+          <div class="about-card glass">
+            <i class="fa-solid fa-dumbbell"></i>
+            <h4>تدريب حضوري</h4>
+            <p>جلسات في الجيم مع إشراف مباشر</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="section pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">الباقات</span>
+      <h2>اختر <span class="gold-text">باقتك</span></h2>
+      <p>استثمر في جسمك — باقات مصممة لنتائج حقيقية</p>
+    </div>
+    <div class="pricing-grid">
+      @for (plan of pricingPlans; track plan.name) {
+        <div class="pricing-card glass reveal" [class.vip-card]="plan.vip">
+          @if (plan.vip) {
+            <span class="vip-badge">VIP</span>
+          }
+          <h3>{{ plan.name }}</h3>
+          <div class="price">
+            <span class="amount">{{ plan.price }}</span>
+            <span class="period">{{ plan.period }}</span>
+          </div>
+          <ul class="features-list">
+            @for (f of plan.features; track f) {
+              <li><i class="fa-solid fa-check"></i> {{ f }}</li>
+            }
+          </ul>
+          <button class="btn" [class.btn-gold]="plan.vip" [class.btn-outline]="!plan.vip" (click)="startPlan(plan.name)">
+            ابدأ الآن
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section id="results" class="section results">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">نتائج العملاء</span>
+      <h2>تحولات <span class="gold-text">حقيقية</span></h2>
+    </div>
+
+    <!-- Before / After Slider -->
+    <div class="ba-slider reveal glass">
+      <p class="ba-client-name">{{ activeTransform.clientName }}</p>
+      <p class="ba-client-goal">{{ activeTransform.label }}</p>
+      <div class="ba-images">
+        <img class="ba-after" [src]="activeTransform.after" [alt]="'بعد - ' + activeTransform.clientName" />
+        <div class="ba-before-wrap" [style.width.%]="sliderPosition">
+          <img class="ba-before" [src]="activeTransform.before" [alt]="'قبل - ' + activeTransform.clientName" />
+        </div>
+        <div class="ba-handle" [style.right.%]="sliderPosition"></div>
+      </div>
+      <input type="range" min="5" max="95" [value]="sliderPosition" (input)="onSliderInput(+$any($event.target).value)" class="ba-range" aria-label="مقارنة قبل وبعد" />
+      <div class="ba-labels">
+        <span><i class="fa-solid fa-arrow-left"></i> قبل</span>
+        <span>بعد <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <!-- Client transformation cards -->
+    <div class="transform-tabs reveal">
+      @for (t of transformations; track t.clientName; let i = $index) {
+        <button type="button" class="transform-tab" [class.active]="activeTransformIndex === i" (click)="setActiveTransform(i)">
+          {{ t.clientName }}
+        </button>
+      }
+    </div>
+
+    <div class="transform-grid reveal">
+      @for (t of transformations; track t.clientName; let i = $index) {
+        <div class="transform-card glass" [class.active-card]="activeTransformIndex === i" (click)="setActiveTransform(i)">
+          <div class="transform-pair">
+            <div class="transform-img-wrap">
+              <span class="img-tag before-tag">قبل</span>
+              <img [src]="t.before" [alt]="'قبل - ' + t.clientName" loading="lazy" />
+            </div>
+            <div class="transform-img-wrap">
+              <span class="img-tag after-tag">بعد</span>
+              <img [src]="t.after" [alt]="'بعد - ' + t.clientName" loading="lazy" />
+            </div>
+          </div>
+          <h4>{{ t.clientName }}</h4>
+          <span class="transform-label">{{ t.label }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Gallery Carousel -->
+    <div class="gallery-carousel reveal">
+      <button class="carousel-btn" (click)="prevGallery()"><i class="fa-solid fa-chevron-right"></i></button>
+      <div class="gallery-track">
+        <img [src]="galleryImages[galleryIndex]" [alt]="galleryCaptions[galleryIndex]" />
+        <span class="gallery-caption">{{ galleryCaptions[galleryIndex] }}</span>
+      </div>
+      <button class="carousel-btn" (click)="nextGallery()"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="gallery-dots">
+        @for (img of galleryImages; track $index) {
+          <span class="dot" [class.active]="galleryIndex === $index" (click)="galleryIndex = $index"></span>
+        }
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonials reveal">
+      <div class="testimonial-card glass">
+        <img [src]="testimonials[testimonialIndex].image" [alt]="testimonials[testimonialIndex].name" class="testimonial-avatar" />
+        <div class="testimonial-stars">
+          @for (s of starsArray(testimonials[testimonialIndex].stars); track $index) {
+            <i class="fa-solid fa-star"></i>
+          }
+        </div>
+        <p class="testimonial-text">"{{ testimonials[testimonialIndex].text }}"</p>
+        <h4>{{ testimonials[testimonialIndex].name }}</h4>
+      </div>
+      <div class="testimonial-nav">
+        <button (click)="prevTestimonial()"><i class="fa-solid fa-chevron-right"></i></button>
+        <button (click)="nextTestimonial()"><i class="fa-solid fa-chevron-left"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">الخدمات</span>
+      <h2>ماذا <span class="gold-text">أقدّم لك</span></h2>
+    </div>
+    <div class="services-grid">
+      @for (svc of services; track svc.title) {
+        <div class="service-card glass reveal">
+          <div class="service-icon">
+            <i class="fa-solid" [class]="svc.icon"></i>
+          </div>
+          <h3>{{ svc.title }}</h3>
+          <p>{{ svc.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose -->
+<section id="why" class="section why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-content reveal">
+        <span class="section-tag">لماذا أنا</span>
+        <h2>لماذا <span class="gold-text">تختارني؟</span></h2>
+        <p>لأن النتيجة ليست صدفة — هي التزام ومتابعة وبرنامج مخصص لك فقط.</p>
+      </div>
+      <ul class="why-list reveal">
+        @for (item of whyChoose; track item; let i = $index) {
+          <li class="why-item" [style.animation-delay.ms]="i * 120">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">أسئلة شائعة</span>
+      <h2>الأسئلة <span class="gold-text">الشائعة</span></h2>
+    </div>
+    <div class="faq-list">
+      @for (faq of faqs; track faq.question) {
+        <div class="faq-item glass reveal">
+          <button type="button" class="faq-question">
+            {{ faq.question }}
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section id="booking" class="section booking">
+  <div class="container">
+    <div class="booking-wrapper glass reveal">
+      <div class="booking-info">
+        <span class="section-tag">احجز الآن</span>
+        <h2>ابدأ <span class="gold-text">رحلتك</span> اليوم</h2>
+        <p>املأ النموذج وسيتم فتح واتساب برسالة جاهزة — بدون تسجيل أو انتظار.</p>
+        <ul class="booking-perks">
+          <li><i class="fa-solid fa-bolt"></i> رد سريع خلال ساعات</li>
+          <li><i class="fa-solid fa-shield-halved"></i> بياناتك آمنة — لا نخزن شيء</li>
+          <li><i class="fa-brands fa-whatsapp"></i> تواصل مباشر عبر واتساب</li>
+        </ul>
+      </div>
+      <form class="booking-form" (ngSubmit)="submitBooking()" #bookingForm="ngForm">
+        @if (bookingError) {
+          <div class="form-error">{{ bookingError }}</div>
+        }
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">الاسم *</label>
+            <input id="name" type="text" name="name" [(ngModel)]="booking.name" required placeholder="أحمد محمد" />
+          </div>
+          <div class="form-group">
+            <label for="age">العمر *</label>
+            <input id="age" type="number" name="age" [(ngModel)]="booking.age" required placeholder="25" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="weight">الوزن (كجم) *</label>
+            <input id="weight" type="number" name="weight" [(ngModel)]="booking.weight" required placeholder="78" />
+          </div>
+          <div class="form-group">
+            <label for="height">الطول (سم)</label>
+            <input id="height" type="number" name="height" [(ngModel)]="booking.height" placeholder="175" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="goal">الهدف *</label>
+          <select id="goal" name="goal" [(ngModel)]="booking.goal" required>
+            <option value="">اختر هدفك</option>
+            <option value="زيادة عضلات">زيادة عضلات</option>
+            <option value="تنشيف">تنشيف</option>
+            <option value="خسارة وزن">خسارة وزن</option>
+            <option value="لياقة عامة">لياقة عامة</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="trainingType">نوع التدريب</label>
+            <select id="trainingType" name="trainingType" [(ngModel)]="booking.trainingType">
+              <option value="أونلاين">أونلاين</option>
+              <option value="حضوري">حضوري</option>
+              <option value="مختلط">مختلط</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="experience">الخبرة</label>
+            <select id="experience" name="experience" [(ngModel)]="booking.experience">
+              <option value="مبتدئ">مبتدئ</option>
+              <option value="متوسط">متوسط</option>
+              <option value="متقدم">متقدم</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">رقم الهاتف *</label>
+          <input id="phone" type="tel" name="phone" [(ngModel)]="booking.phone" required placeholder="010xxxxxxxx" />
+        </div>
+        <button type="submit" class="btn btn-gold btn-lg btn-block">
+          <i class="fa-brands fa-whatsapp"></i> احجز الآن عبر واتساب
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" (click)="scrollToTop(); $event.preventDefault()">FIT<span>PRO</span></a>
+        <p>حوّل جسمك مع مدرب محترف — نتائج حقيقية، التزام حقيقي.</p>
+      </div>
+      <div class="footer-links">
+        <h4>روابط سريعة</h4>
+        <a (click)="scrollTo('about'); $event.preventDefault()">نبذة</a>
+        <a (click)="scrollTo('pricing'); $event.preventDefault()">الأسعار</a>
+        <a (click)="scrollTo('booking'); $event.preventDefault()">احجز</a>
+      </div>
+      <div class="footer-contact">
+        <h4>تواصل</h4>
+        <p><i class="fa-solid fa-location-dot"></i> القاهرة، مصر</p>
+        <p><i class="fa-brands fa-whatsapp"></i> واتساب: متاح 24/7</p>
+      </div>
+      <div class="footer-social">
+        <h4>تابعنا</h4>
+        <div class="social-icons">
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a (click)="openWhatsApp(); $event.preventDefault()" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ 2026 }} كابتن محمد — جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="whatsapp-float" (click)="openWhatsApp(); $event.preventDefault()" href="#" aria-label="واتساب">
+  <i class="fa-brands fa-whatsapp"></i>
+  <span class="pulse-ring"></span>
+</a>
+
+<!-- Back to Top -->
+<button class="back-to-top" [class.visible]="showBackToTop" (click)="scrollToTop()" aria-label="الأعلى">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
